@@ -28,6 +28,8 @@ const sharp = require('sharp');
 const ROOT = path.resolve(__dirname);
 const PHOTOS_DIR = 'Photos';
 const IGNORED_DIRS = new Set(['node_modules']);
+// Built like any other album, but left off the landing page (albums.json)
+const UNLISTED_ALBUMS = new Set(['Test Album']);
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
 const IMAGE_CONCURRENCY = 4;
 const PREVIEW_COUNT = 4;
@@ -241,6 +243,7 @@ async function findAlbums(only) {
 async function writeAlbumsIndex() {
     const albums = [];
     for (const name of await findAlbums([])) {
+        if (UNLISTED_ALBUMS.has(name)) continue;
         let media;
         try {
             media = JSON.parse(await fs.promises.readFile(path.join(ROOT, name, PHOTOS_DIR, 'photos.json'), 'utf8'));
