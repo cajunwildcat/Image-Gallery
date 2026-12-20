@@ -1,25 +1,4 @@
 #!/usr/bin/env node
-/*
- * albumify — builds every album in the project.
- *
- * Every top-level folder is an album (except node_modules and dot-folders).
- * To start a new album, create a folder and drop the pictures/videos straight
- * into it. For each album this script:
- *   0. moves any pictures/videos sitting in the album folder into Photos/
- *      (creating Photos/ if needed), so new files can be added the same way later
- *   1. converts images in Photos/ to .webp (via sharp) and deletes the originals
- *   2. converts videos in Photos/ to .webm (VP9 + Opus via ffmpeg) and deletes the originals
- *   3. writes Photos/photos.json listing every .webp and .webm file
- *   4. creates the album's index.html from the shared template if it is missing
- * Finally it writes albums.json at the root, which the landing page (index.html) reads.
- *
- * Usage:
- *   npm run build                 build every album
- *   npm run build -- --force      also overwrite existing index.html files
- *   npm run build -- "2019 Tetons" build only the named album(s)
- *
- * ffmpeg must be on PATH (or set FFMPEG_PATH) for video conversion.
- */
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
@@ -28,7 +7,8 @@ const sharp = require('sharp');
 const ROOT = path.resolve(__dirname);
 const PHOTOS_DIR = 'Photos';
 const IGNORED_DIRS = new Set(['node_modules']);
-// Built like any other album, but left off the landing page (albums.json)
+// Albums built like any other but left off the landing page (albums.json),
+// e.g. new Set(['Test Album'])
 const UNLISTED_ALBUMS = new Set(['Test Album']);
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
 const IMAGE_CONCURRENCY = 4;
