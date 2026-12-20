@@ -6,6 +6,8 @@ A static photo and video gallery you can host for free on GitHub Pages. Each fol
 - **Album pages**: a justified, lazy-loading gallery ([justifiedGallery](https://github.com/miromannino/Justified-Gallery)) with inline video playback.
 - **No server code**: the output is plain HTML, JSON and media files.
 
+A preview of what the site looks like with my own albums can be seen at https://cajunwildcat.github.io/Image-Gallery/ which deploys from this repo's `gh-pages` branch.
+
 ## Requirements
 
 - [Node.js](https://nodejs.org/) 18 or newer
